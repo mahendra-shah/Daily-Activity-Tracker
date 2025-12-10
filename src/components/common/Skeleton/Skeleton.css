@@ -1,0 +1,85 @@
+/* ============================================
+   Skeleton Component Styles
+   ============================================ */
+
+.skeleton {
+    background: var(--bg-secondary);
+    position: relative;
+    overflow: hidden;
+    max-width: 100%;
+}
+
+/* Variants */
+.skeleton-text {
+    border-radius: var(--radius-sm);
+}
+
+.skeleton-circular {
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.skeleton-rectangular {
+    border-radius: 0;
+}
+
+.skeleton-rounded {
+    border-radius: var(--radius-lg);
+}
+
+/* Animations - contained within element */
+.skeleton-shimmer::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.3) 50%,
+            transparent 100%);
+    transform: translateX(-100%);
+    animation: shimmer 1.5s infinite;
+    will-change: transform;
+}
+
+[data-theme="dark"] .skeleton-shimmer::after {
+    background: linear-gradient(90deg,
+            transparent 0%,
+            rgba(255, 255, 255, 0.1) 50%,
+            transparent 100%);
+}
+
+.skeleton-pulse {
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.skeleton-none {
+    animation: none;
+}
+
+/* Text group - ensure containment */
+.skeleton-text-group {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+@keyframes shimmer {
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.5;
+    }
+}

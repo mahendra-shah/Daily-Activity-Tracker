@@ -1,0 +1,329 @@
+/* ============================================
+   Legacy Component Compatibility Styles
+   Applies new design system to existing components
+   ============================================ */
+
+/* Override MUI Styles with design system */
+.MuiPaper-root {
+    background-color: var(--bg-surface) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-xl) !important;
+}
+
+.MuiButton-contained {
+    background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%) !important;
+    box-shadow: 0 4px 14px rgba(243, 96, 74, 0.3) !important;
+    border-radius: var(--radius-lg) !important;
+    text-transform: none !important;
+    font-weight: 500 !important;
+}
+
+.MuiButton-contained:hover {
+    box-shadow: 0 6px 20px rgba(243, 96, 74, 0.4) !important;
+}
+
+.MuiButton-outlined {
+    border-color: var(--color-primary) !important;
+    color: var(--color-primary) !important;
+    border-radius: var(--radius-lg) !important;
+    text-transform: none !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-root {
+    border-radius: var(--radius-lg) !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-root fieldset {
+    border-color: var(--border-color) !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-root:hover fieldset {
+    border-color: var(--text-tertiary) !important;
+}
+
+.MuiTextField-root .MuiOutlinedInput-root.Mui-focused fieldset {
+    border-color: var(--color-primary) !important;
+}
+
+.MuiInputLabel-root {
+    color: var(--text-secondary) !important;
+}
+
+.MuiInputLabel-root.Mui-focused {
+    color: var(--color-primary) !important;
+}
+
+.MuiSelect-select {
+    color: var(--text-primary) !important;
+}
+
+.MuiMenuItem-root {
+    color: var(--text-primary) !important;
+}
+
+.MuiMenuItem-root:hover {
+    background-color: var(--bg-secondary) !important;
+}
+
+.MuiMenuItem-root.Mui-selected {
+    background-color: rgba(243, 96, 74, 0.1) !important;
+}
+
+.MuiChip-root {
+    border-radius: var(--radius-md) !important;
+}
+
+.MuiDialog-paper {
+    border-radius: var(--radius-xl) !important;
+    background-color: var(--bg-surface) !important;
+}
+
+.MuiTableHead-root {
+    background-color: var(--bg-secondary) !important;
+}
+
+.MuiTableHead-root .MuiTableCell-root {
+    color: var(--text-primary) !important;
+    font-weight: 600 !important;
+    border-bottom-color: var(--border-color) !important;
+}
+
+.MuiTableBody-root .MuiTableCell-root {
+    color: var(--text-primary) !important;
+    border-bottom-color: var(--border-light) !important;
+}
+
+.MuiTableRow-root:hover {
+    background-color: var(--bg-secondary) !important;
+}
+
+.MuiAccordion-root {
+    background-color: var(--bg-surface) !important;
+    border-radius: var(--radius-lg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.MuiAccordion-root::before {
+    display: none !important;
+}
+
+.MuiAccordionSummary-root {
+    border-radius: var(--radius-lg) !important;
+}
+
+.MuiPagination-root .MuiPaginationItem-root {
+    border-radius: var(--radius-md) !important;
+}
+
+.MuiPagination-root .Mui-selected {
+    background-color: var(--color-primary) !important;
+    color: white !important;
+}
+
+/* Form Styling Updates */
+.form-container,
+.formContainer {
+    margin-top: 0 !important;
+    padding: var(--spacing-lg);
+}
+
+form {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-xl) !important;
+    padding: var(--spacing-xl) !important;
+    box-shadow: var(--shadow-md) !important;
+    width: 100% !important;
+    max-width: 600px !important;
+    margin: 0 auto !important;
+}
+
+.form-1,
+.admin-from {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-xl) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Dashboard Updates */
+.dashboard-container {
+    background: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.dashboard-header-container {
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.calendar-grid {
+    gap: var(--spacing-sm) !important;
+}
+
+.day-cell {
+    background: var(--bg-surface) !important;
+    border: 1px solid var(--border-color) !important;
+    border-radius: var(--radius-lg) !important;
+    transition: all var(--transition-normal) !important;
+}
+
+.day-cell:hover {
+    border-color: var(--color-primary) !important;
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-md) !important;
+}
+
+.day-cell.today {
+    border-color: var(--color-primary) !important;
+    border-width: 2px !important;
+}
+
+.weekday-header {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-radius: var(--radius-md) !important;
+}
+
+/* Admin Dashboard */
+.admin-dashboard {
+    padding: var(--spacing-lg) !important;
+    background: transparent !important;
+}
+
+.admin-navbar {
+    background: var(--bg-surface) !important;
+    border-radius: var(--radius-xl) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: var(--spacing-md) var(--spacing-lg) !important;
+    margin-bottom: var(--spacing-lg) !important;
+}
+
+.admin-navbar h2 {
+    color: var(--text-primary) !important;
+}
+
+.admin-nav-links button {
+    background: transparent !important;
+    border: none !important;
+    padding: var(--spacing-sm) var(--spacing-md) !important;
+    border-radius: var(--radius-md) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+    transition: all var(--transition-fast) !important;
+}
+
+.admin-nav-links button:hover {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+}
+
+.admin-nav-links button.active {
+    background: rgba(243, 96, 74, 0.1) !important;
+    color: var(--color-primary) !important;
+}
+
+/* Leave History */
+.main_container {
+    padding: 0 !important;
+}
+
+.admin-header-container {
+    background: var(--bg-surface) !important;
+    border-radius: var(--radius-xl) !important;
+    border: 1px solid var(--border-color) !important;
+    padding: var(--spacing-sm) !important;
+    margin-bottom: var(--spacing-lg) !important;
+}
+
+.admin-header-tabs {
+    display: flex !important;
+    gap: var(--spacing-sm) !important;
+}
+
+.admin-tab {
+    padding: var(--spacing-sm) var(--spacing-lg) !important;
+    border-radius: var(--radius-md) !important;
+    cursor: pointer !important;
+    transition: all var(--transition-fast) !important;
+    color: var(--text-secondary) !important;
+    font-weight: 500 !important;
+}
+
+.admin-tab:hover {
+    background: var(--bg-secondary) !important;
+}
+
+.admin-tab.active {
+    background: rgba(243, 96, 74, 0.1) !important;
+    color: var(--color-primary) !important;
+}
+
+/* Leave Application */
+.StyledContainer-root,
+.MuiContainer-root {
+    padding: var(--spacing-lg) !important;
+}
+
+/* Snackbar */
+.MuiSnackbar-root .MuiAlert-root {
+    border-radius: var(--radius-lg) !important;
+}
+
+/* CompOff Form */
+.comp-off-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Headings */
+h1,
+h2,
+h3 {
+    color: var(--text-primary) !important;
+}
+
+/* Remove old margins that conflict */
+main {
+    margin: 0 !important;
+    margin-top: 0 !important;
+}
+
+/* Fix scrollbar in content */
+.admin-dashboard,
+.dashboard-container {
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-tertiary) var(--bg-secondary);
+}
+
+/* Loading states */
+.MuiCircularProgress-root {
+    color: var(--color-primary) !important;
+}
+
+/* Responsive fixes */
+@media (max-width: 768px) {
+    form {
+        padding: var(--spacing-md) !important;
+        margin: var(--spacing-md) !important;
+    }
+
+    .admin-navbar {
+        flex-direction: column !important;
+        gap: var(--spacing-md) !important;
+        text-align: center !important;
+    }
+
+    .admin-nav-links {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+
+    .admin-header-tabs {
+        flex-wrap: wrap !important;
+        justify-content: center !important;
+    }
+}

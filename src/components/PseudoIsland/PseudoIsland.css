@@ -1,0 +1,318 @@
+/* ============================================
+   Pseudo Island - Dynamic Notification System
+   Inspired by iOS Dynamic Island
+   ============================================ */
+
+.pseudo-island-container {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+}
+
+/* Base Island Styles */
+.pseudo-island {
+    pointer-events: auto;
+    background: var(--island-surface, #1a1a2e);
+    border: 1px solid var(--island-border-color, rgba(255, 255, 255, 0.1));
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.05) inset,
+        0 0 80px rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    overflow: hidden;
+    cursor: pointer;
+}
+
+/* Idle State - Small dot */
+.pseudo-island-idle {
+    width: 36px;
+    height: 8px;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+}
+
+.pseudo-island-idle:hover {
+    opacity: 1;
+}
+
+.island-dot {
+    width: 4px;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+}
+
+/* Expanded State */
+.pseudo-island-expanded {
+    min-width: 280px;
+    max-width: 420px;
+    padding: 12px 16px;
+    border-radius: 24px;
+    position: relative;
+}
+
+/* Type-specific backgrounds */
+.pseudo-island-expanded.success {
+    background: linear-gradient(135deg,
+            rgba(16, 185, 129, 0.15) 0%,
+            rgba(26, 26, 46, 0.95) 100%);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.pseudo-island-expanded.error {
+    background: linear-gradient(135deg,
+            rgba(239, 68, 68, 0.15) 0%,
+            rgba(26, 26, 46, 0.95) 100%);
+    border-color: rgba(239, 68, 68, 0.3);
+}
+
+.pseudo-island-expanded.warning {
+    background: linear-gradient(135deg,
+            rgba(245, 158, 11, 0.15) 0%,
+            rgba(26, 26, 46, 0.95) 100%);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.pseudo-island-expanded.info {
+    background: linear-gradient(135deg,
+            rgba(59, 130, 246, 0.15) 0%,
+            rgba(26, 26, 46, 0.95) 100%);
+    border-color: rgba(59, 130, 246, 0.3);
+}
+
+.pseudo-island-expanded.loading {
+    background: linear-gradient(135deg,
+            rgba(139, 92, 246, 0.15) 0%,
+            rgba(26, 26, 46, 0.95) 100%);
+    border-color: rgba(139, 92, 246, 0.3);
+}
+
+.pseudo-island-expanded.notification {
+    background: linear-gradient(135deg,
+            rgba(243, 96, 74, 0.15) 0%,
+            rgba(26, 26, 46, 0.95) 100%);
+    border-color: rgba(243, 96, 74, 0.3);
+}
+
+/* Content Layout */
+.island-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* Icon */
+.island-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--island-bg, rgba(255, 255, 255, 0.1));
+    color: var(--island-color, #fff);
+    flex-shrink: 0;
+}
+
+.island-icon svg {
+    width: 20px;
+    height: 20px;
+}
+
+.island-icon .spinning {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Text Content */
+.island-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+}
+
+.island-title {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--island-color, rgba(255, 255, 255, 0.7));
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.island-message {
+    font-size: 14px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Action Button */
+.island-action {
+    padding: 6px 12px;
+    background: var(--island-color, #f3604a);
+    border: none;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+}
+
+.island-action:hover {
+    filter: brightness(1.1);
+}
+
+/* Close Button */
+.island-close {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+    margin-left: 4px;
+}
+
+.island-close:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: #fff;
+}
+
+/* Progress Bar */
+.island-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: var(--island-color, #f3604a);
+    transform-origin: left;
+    opacity: 0.6;
+    border-radius: 0 0 24px 24px;
+}
+
+/* Light Theme Adjustments */
+[data-theme="light"] .pseudo-island {
+    background: var(--island-surface, #ffffff);
+    border-color: var(--island-border-color, rgba(0, 0, 0, 0.1));
+    box-shadow:
+        0 4px 24px rgba(0, 0, 0, 0.15),
+        0 0 0 1px rgba(0, 0, 0, 0.05),
+        0 0 80px rgba(0, 0, 0, 0.08);
+}
+
+[data-theme="light"] .pseudo-island-expanded.success {
+    background: linear-gradient(135deg,
+            rgba(16, 185, 129, 0.1) 0%,
+            rgba(255, 255, 255, 0.98) 100%);
+}
+
+[data-theme="light"] .pseudo-island-expanded.error {
+    background: linear-gradient(135deg,
+            rgba(239, 68, 68, 0.1) 0%,
+            rgba(255, 255, 255, 0.98) 100%);
+}
+
+[data-theme="light"] .pseudo-island-expanded.warning {
+    background: linear-gradient(135deg,
+            rgba(245, 158, 11, 0.1) 0%,
+            rgba(255, 255, 255, 0.98) 100%);
+}
+
+[data-theme="light"] .pseudo-island-expanded.info {
+    background: linear-gradient(135deg,
+            rgba(59, 130, 246, 0.1) 0%,
+            rgba(255, 255, 255, 0.98) 100%);
+}
+
+[data-theme="light"] .pseudo-island-expanded.loading {
+    background: linear-gradient(135deg,
+            rgba(139, 92, 246, 0.1) 0%,
+            rgba(255, 255, 255, 0.98) 100%);
+}
+
+[data-theme="light"] .pseudo-island-expanded.notification {
+    background: linear-gradient(135deg,
+            rgba(243, 96, 74, 0.1) 0%,
+            rgba(255, 255, 255, 0.98) 100%);
+}
+
+[data-theme="light"] .island-message {
+    color: #1e293b;
+}
+
+[data-theme="light"] .island-dot {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+[data-theme="light"] .island-close {
+    background: rgba(0, 0, 0, 0.05);
+    color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="light"] .island-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: #1e293b;
+}
+
+/* Mobile Responsive */
+@media (max-width: 480px) {
+    .pseudo-island-container {
+        left: 16px;
+        right: 16px;
+        transform: none;
+    }
+
+    .pseudo-island-expanded {
+        min-width: unset;
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .island-message {
+        white-space: normal;
+    }
+}
+
+/* Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+    .pseudo-island {
+        transition: none;
+    }
+
+    .island-icon .spinning {
+        animation: none;
+    }
+}

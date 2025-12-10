@@ -1,0 +1,123 @@
+/* Unauthorized New Styles */
+
+.unauthorized-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: var(--space-4);
+    position: relative;
+    overflow: hidden;
+}
+
+.unauthorized-content {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 480px;
+}
+
+.unauthorized-card {
+    text-align: center;
+    padding: var(--space-8) var(--space-6);
+}
+
+.unauthorized-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    margin-bottom: var(--space-6);
+    background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(239, 68, 68, 0.05) 100%);
+    border-radius: var(--radius-full);
+    color: var(--error);
+}
+
+.unauthorized-card h1 {
+    font-size: var(--font-size-2xl);
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 var(--space-3) 0;
+}
+
+.unauthorized-card p {
+    color: var(--text-secondary);
+    margin: 0 0 var(--space-6) 0;
+    line-height: 1.6;
+}
+
+.unauthorized-actions {
+    display: flex;
+    gap: var(--space-3);
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Background */
+.unauthorized-bg {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.bg-shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.4;
+}
+
+.shape-1 {
+    width: 400px;
+    height: 400px;
+    background: var(--error);
+    top: -200px;
+    right: -100px;
+    opacity: 0.2;
+}
+
+.shape-2 {
+    width: 300px;
+    height: 300px;
+    background: var(--primary);
+    bottom: -150px;
+    left: -100px;
+    opacity: 0.15;
+}
+
+.shape-3 {
+    width: 200px;
+    height: 200px;
+    background: var(--warning);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.1;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .unauthorized-card {
+        padding: var(--space-6) var(--space-4);
+    }
+
+    .unauthorized-icon {
+        width: 100px;
+        height: 100px;
+    }
+
+    .unauthorized-icon svg {
+        width: 48px;
+        height: 48px;
+    }
+
+    .unauthorized-actions {
+        flex-direction: column;
+    }
+
+    .unauthorized-actions button {
+        width: 100%;
+    }
+}

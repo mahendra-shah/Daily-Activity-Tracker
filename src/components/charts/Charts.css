@@ -1,0 +1,174 @@
+/* ============================================
+   Chart Component Styles
+   ============================================ */
+
+.chart-container {
+    width: 100%;
+    position: relative;
+}
+
+.chart-container.bar-chart,
+.chart-container.donut-chart,
+.chart-container.trend-chart {
+    padding: 0;
+}
+
+.chart-title {
+    font-size: var(--font-size-base, 14px);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0 0 var(--spacing-md, 12px) 0;
+}
+
+.chart-wrapper {
+    width: 100%;
+    min-height: 200px;
+}
+
+.donut-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.donut-center {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    pointer-events: none;
+}
+
+.donut-total {
+    display: block;
+    font-size: var(--font-size-xl, 20px);
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.donut-label {
+    display: block;
+    font-size: var(--font-size-xs, 11px);
+    color: var(--text-tertiary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Tooltip */
+.chart-tooltip {
+    background: var(--bg-surface);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md, 8px);
+    padding: var(--spacing-sm, 8px) var(--spacing-md, 12px);
+    box-shadow: var(--shadow-lg);
+    min-width: 100px;
+}
+
+[data-theme="dark"] .chart-tooltip {
+    background: #1e293b;
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.tooltip-label {
+    font-size: var(--font-size-xs, 11px);
+    color: var(--text-secondary);
+    margin: 0 0 4px 0;
+}
+
+.tooltip-value {
+    font-size: var(--font-size-sm, 13px);
+    font-weight: 600;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.tooltip-hint {
+    font-size: var(--font-size-xs, 10px);
+    color: var(--text-tertiary);
+    margin: 4px 0 0 0;
+}
+
+/* Legend */
+.chart-legend {
+    list-style: none;
+    padding: 0;
+    margin: var(--spacing-sm, 8px) 0 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--spacing-sm, 8px) var(--spacing-md, 12px);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.legend-item.more .legend-text {
+    font-style: italic;
+    color: var(--text-tertiary);
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.legend-text {
+    font-size: var(--font-size-xs, 11px);
+    color: var(--text-secondary);
+    max-width: 80px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Trend Stats */
+.trend-stats {
+    display: flex;
+    justify-content: flex-end;
+    padding-top: var(--spacing-sm, 8px);
+}
+
+.trend-avg {
+    font-size: var(--font-size-xs, 11px);
+    color: var(--text-tertiary);
+    background: var(--bg-secondary);
+    padding: 4px 8px;
+    border-radius: var(--radius-sm, 4px);
+}
+
+/* Empty State */
+.chart-empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 200px;
+    color: var(--text-tertiary);
+    font-size: var(--font-size-sm, 13px);
+}
+
+/* Responsive */
+@media (max-width: 640px) {
+    .chart-wrapper {
+        min-height: 150px;
+    }
+
+    .chart-legend {
+        gap: 6px 10px;
+    }
+
+    .legend-text {
+        max-width: 60px;
+        font-size: 10px;
+    }
+
+    .donut-total {
+        font-size: 16px;
+    }
+}
